@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compras gatos</title>
+  <meta name="theme-color" content="#2f6f4e" />
+  <meta name="description" content="Accesos rápidos para comprar arena y comida de gatos." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <style>
+    :root {
+      --bg: #f4efe7;
+      --card: #ffffff;
+      --text: #2b2118;
+      --muted: #6f6257;
+      --button: #2f6f4e;
+      --button-dark: #25583e;
+      --danger: #8a4b2f;
+      --danger-dark: #6f3c25;
+      --border: #e1d6c8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 430px;
+      background: var(--card);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+      border: 1px solid var(--border);
+    }
+
+    .header { margin-bottom: 22px; }
+    .emoji { font-size: 42px; margin-bottom: 8px; }
+
+    h1 {
+      font-size: 28px;
+      margin: 0 0 8px;
+      line-height: 1.1;
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .buttons {
+      display: grid;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    a.button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 72px;
+      padding: 18px;
+      border-radius: 20px;
+      text-decoration: none;
+      color: white;
+      background: var(--button);
+      font-size: 18px;
+      font-weight: 700;
+      box-shadow: 0 8px 18px rgba(47, 111, 78, 0.28);
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    a.button:active {
+      transform: scale(0.98);
+      background: var(--button-dark);
+    }
+
+    .button small {
+      display: block;
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    .secondary {
+      background: var(--danger) !important;
+      box-shadow: 0 8px 18px rgba(138, 75, 47, 0.24) !important;
+    }
+
+    .secondary:active { background: var(--danger-dark) !important; }
+    .arrow { font-size: 24px; opacity: 0.9; }
+
+    .cat-photo {
+      margin-top: 22px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #f8f3ed;
+    }
+
+    .cat-photo img {
+      display: block;
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      object-position: center 28%;
+    }
+
+    .footer {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="header">
+      <div class="emoji">🐈</div>
+      <h1>Compras gatos</h1>
+      <p>Botones rápidos para abrir los productos habituales de los gatos.</p>
+    </section>
+
+    <section class="buttons">
+      <a class="button" href="https://www.amazon.es/dp/B08FBS51BM?ref_=ppx_hzsearch_conn_dt_b_fed_asin_title_1" target="_blank" rel="noopener noreferrer">
+        <span>
+          Arena de gatos
+          <small>Abrir producto en Amazon</small>
+        </span>
+        <span class="arrow">›</span>
+      </a>
+
+      <a class="button secondary" href="https://www.amazon.es/dp/B01MSLYYV6?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1" target="_blank" rel="noopener noreferrer">
+        <span>
+          Comida de gatos
+          <small>Abrir producto en Amazon</small>
+        </span>
+        <span class="arrow">›</span>
+      </a>
+    </section>
+
+    <div class="cat-photo">
+      <img src="gato.jpg" alt="Gato mirando a cámara" />
+    </div>
+
+    <div class="footer">Mini panel personal</div>
+  </main>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
